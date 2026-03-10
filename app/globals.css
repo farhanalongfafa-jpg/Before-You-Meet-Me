@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-playfair: 'Playfair Display', serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  /* Lock scroll at html level — scenes are fixed/absolute, no page scroll */
+  overflow: hidden;
+  height: 100%;
+}
+
+body {
+  background-color: #080607;
+  color: #F0EBE1;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow: hidden;
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #080607; }
+::-webkit-scrollbar-thumb { background: rgba(123, 30, 46, 0.5); }
+
+/* ─── Selection ─── */
+::selection {
+  background: rgba(123, 30, 46, 0.35);
+  color: #F0EBE1;
+}
+
+/* ─── Film grain ─── */
+.grain-overlay {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 200;
+  opacity: 0.055;
+  animation: grain 0.35s steps(1) infinite;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@keyframes grain {
+  0%   { transform: translate(0,    0);    }
+  10%  { transform: translate(-2%, -3%);   }
+  20%  { transform: translate(3%,   2%);   }
+  30%  { transform: translate(-1%,  4%);   }
+  40%  { transform: translate(2%,  -1%);   }
+  50%  { transform: translate(-3%,  3%);   }
+  60%  { transform: translate(1%,  -2%);   }
+  70%  { transform: translate(-2%,  1%);   }
+  80%  { transform: translate(3%,  -3%);   }
+  90%  { transform: translate(-1%,  2%);   }
+  100% { transform: translate(0,    0);    }
+}
+
+/* ─── Vignette ─── */
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 90% 80% at 50% 50%,
+    transparent 30%,
+    rgba(5, 3, 4, 0.55) 75%,
+    rgba(4, 2, 3, 0.9) 100%
+  );
+}
+
+/* ─── Shared button reset ─── */
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ─── Hairline divider ─── */
+.divider {
+  width: 40px;
+  height: 1px;
+  background: rgba(123, 30, 46, 0.45);
+}
+
+/* ─── Glow utilities ─── */
+.glow-wine {
+  box-shadow: 0 0 40px rgba(123, 30, 46, 0.3), 0 0 80px rgba(123, 30, 46, 0.1);
+}
+
+.text-glow-wine {
+  text-shadow: 0 0 30px rgba(155, 35, 53, 0.45);
+}
+
+/* ─── Cinematic text reveal ─── */
+.clip-reveal {
+  clip-path: inset(0 100% 0 0);
+}
+
+/* ─── Premium option row ─── */
+.option-row {
+  position: relative;
+  padding: 1.25rem 1.5rem 1.25rem 1.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+  overflow: hidden;
+}
+
+.option-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(123, 30, 46, 0);
+  transition: background 0.25s ease;
+}
+
+.option-row:hover::before,
+.option-row.selected::before {
+  background: rgba(123, 30, 46, 0.7);
+}
+
+.option-row.selected {
+  background: rgba(123, 30, 46, 0.07);
+}
+
+.option-row:first-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Scan line animation ─── */
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scanline {
+  animation: scanline 3s linear infinite;
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
